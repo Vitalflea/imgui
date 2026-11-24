@@ -1,0 +1,7 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="imgui/imgui.vcxproj" Id="17b5974e-0045-4115-86b2-1bbbc25928a8" />
+</Solution>
