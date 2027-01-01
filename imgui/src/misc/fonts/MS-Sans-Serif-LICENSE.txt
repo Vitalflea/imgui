@@ -1,0 +1,10 @@
+MS-Sans-Serif.ttf       "MS Sans Serif" by lou, copyright lou 2017
+                        http://fontstruct.com/fontstructions/show/1384746/ms-sans-serif
+MS-Sans-Serif-Bold.ttf  "MS Sans Serif Bold" by lou, copyright lou 2017
+                        http://fontstruct.com/fontstructions/show/1384862/ms-sans-serif-bold
+
+Both fonts are licensed under Creative Commons Attribution Share Alike 3.0:
+http://creativecommons.org/licenses/by-sa/3.0/
+
+Changes: the font files are unmodified apart from their file names. A compressed copy of each
+is embedded in imgui_win98.inl. The rest of this repository is not covered by this license.
