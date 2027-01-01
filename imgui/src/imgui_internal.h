@@ -3844,6 +3844,18 @@ namespace ImGui
     IMGUI_API bool          CollapseButton(ImGuiID id, const ImVec2& pos);
     IMGUI_API void          Scrollbar(ImGuiAxis axis);
     IMGUI_API bool          ScrollbarEx(const ImRect& bb, ImGuiID id, ImGuiAxis axis, ImS64* p_scroll_v, ImS64 avail_v, ImS64 contents_v, ImDrawFlags draw_rounding_flags = 0);
+#ifdef WIN98
+    IMGUI_API void          Win98RenderButton(const ImRect& bb, ImU32 fill_col, bool pressed);
+    IMGUI_API void          Win98RenderCloseButton(const ImRect& bb, bool pressed);
+    IMGUI_API void          Win98RenderCollapseButton(const ImRect& bb, bool collapsed, bool pressed);
+    IMGUI_API ImRect        Win98GetTitleButtonRect(const ImVec2& pos);
+    IMGUI_API ImRect        Win98GetTitleBarRect(ImGuiWindow* window, const ImRect& title_bar_rect);
+    IMGUI_API void          Win98LayoutTitleBar(const ImRect& title_bar_rect, ImVec2* close_button_pos, ImVec2* collapse_button_pos, float* pad_l, float* pad_r);
+    IMGUI_API void          Win98RenderTitleBarBg(ImGuiWindow* window, const ImRect& title_bar_rect);
+    IMGUI_API void          Win98PushTitleBarText(ImGuiWindow* window);
+    IMGUI_API void          Win98PopTitleBarText();
+    IMGUI_API ImRect        Win98ScrollbarArrows(const ImRect& bb_frame, ImGuiID scrollbar_id, ImGuiAxis axis, ImS64* p_scroll_v, ImS64 size_visible_v, ImS64 size_contents_v);
+#endif
     IMGUI_API ImRect        GetWindowScrollbarRect(ImGuiWindow* window, ImGuiAxis axis);
     IMGUI_API ImGuiID       GetWindowScrollbarID(ImGuiWindow* window, ImGuiAxis axis);
     IMGUI_API ImGuiID       GetWindowResizeCornerID(ImGuiWindow* window, int n); // 0..3: corners

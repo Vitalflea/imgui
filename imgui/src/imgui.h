@@ -1172,6 +1172,12 @@ namespace ImGui
     IMGUI_API void*         MemAlloc(size_t size);
     IMGUI_API void          MemFree(void* ptr);
 
+#ifdef WIN98
+    // Windows 98 style
+    IMGUI_API void          StyleWin98(ImGuiStyle* dst = NULL);                                 // StyleColorsDark(), StyleColorsLight(), StyleColorsClassic() all call this.
+    IMGUI_API void          WinAddRect(const ImVec2& min, const ImVec2& max, bool inset);       // Draw a raised or sunken bevel inside the rectangle, in the current window.
+#endif
+
 } // namespace ImGui
 
 //-----------------------------------------------------------------------------
