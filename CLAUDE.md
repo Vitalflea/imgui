@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 A fork of [ocornut/imgui](https://github.com/ocornut/imgui) (`master` branch, so no docking or multi-viewports) repackaged as a Visual Studio static library.
 
-- The whole upstream tree was moved from the repo root into `imgui/src/`, with the source contents unchanged. Paths in upstream docs, comments and commits (`imgui.cpp`, `backends/...`, `docs/...`) are relative to `imgui/src/` here.
+- The whole upstream tree was moved from the repo root into `imgui/src/`, with the source contents unchanged on `master`. Paths in upstream docs, comments and commits (`imgui.cpp`, `backends/...`, `docs/...`) are relative to `imgui/src/` here.
 - The fork's own files are `imgui.slnx`, `imgui/imgui.vcxproj` and its `.filters`. Upstream's `.github/` (CI) was removed.
 - Keeping `imgui/src/` close to upstream keeps future merges easy.
 
@@ -54,6 +54,15 @@ The toolset and SDK overrides are needed because the example projects target old
 - These files are very large. Each starts with an index of `// [SECTION]` markers; grep for those to navigate.
 - `imconfig.h` holds compile-time options, all commented out by default. Options that change struct layout must be identical in the library and everything that includes `imgui.h`; alternatively define `IMGUI_USER_CONFIG`.
 - `imstb_*.h` are stb libraries with local modifications, so don't replace them with stock versions.
+
+## Windows 98 style (`win98` branch only)
+
+- `#define WIN98` in `imconfig.h` enables it. Commenting it out must leave rendering identical to `master`.
+- The implementation, theme and embedded fonts are in `imgui/src/imgui_win98.inl`, which `imgui_draw.cpp` includes, so no project file lists it. Upstream files only contain small `#ifdef WIN98` hooks that call into it. Keep new work in the `.inl` so merges from `master` stay easy.
+- After merging upstream, check for new `ImGuiCol_` entries: `StyleWin98()` must set every color, because unset ones are transparent. Also check for new code that draws frames without `RenderFrame()` or `RenderFrameBorder()`, since those provide the sunken bevel.
+- `StyleColorsDark()`, `StyleColorsLight()` and `StyleColorsClassic()` all redirect to `StyleWin98()`, which loads the fonts only if the atlas is empty. Applications wanting their own default font must load it first.
+- The fonts lack some ASCII characters, so fallbacks are merged into them. They are CC BY-SA 3.0 (`misc/fonts/MS-Sans-Serif-LICENSE.txt`).
+- Checkmarks, tabs, slider grabs and dropdown arrows are not Windows 98 styled yet.
 
 ## Code style (from upstream's `docs/CONTRIBUTING.md`)
 
